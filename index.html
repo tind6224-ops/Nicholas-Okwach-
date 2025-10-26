@@ -1,83 +1,284 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bright Highlight Detergents</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #ffffff; margin: 0; padding: 0; color: #333; }
-        header { background-color: #ff7e00; color: white; text-align: center; padding: 25px; }
-        h1 { font-size: 40px; font-weight: 900; letter-spacing: 2px; }
-        nav { background-color: #222; padding: 14px; text-align: center; }
-        nav a { color: #fff; text-decoration: none; margin: 0 20px; font-size: 18px; transition: 0.3s; }
-        nav a:hover { color: #ff7e00; }
-        section { padding: 25px; margin: 15px auto; width: 90%; background-color: #f9f9f9; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h2 { color: #ff7e00; font-size: 30px; border-bottom: 2px solid #ff7e00; padding-bottom: 5px; }
-        .team-member { margin: 12px 0; font-size: 20px; font-weight: 600; }
-        .desc { font-size: 16px; margin-bottom: 10px; color: #555; }
-        .product-media { display: block; margin: auto; border-radius: 10px; width: 350px; }
-        footer { background-color: #222; color: white; text-align: center; padding: 12px; margin-top: 25px; font-size: 14px; }
-        html { scroll-behavior: smooth; }
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Section with Video Background */
+        header {
+            position: relative;
+            text-align: center;
+            color: white;
+            padding: 100px 25px;
+            overflow: hidden;
+        }
+
+        header video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.85;
+        }
+
+        header img {
+            width: 100px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 10px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.6);
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 18px;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #222;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #ff9900;
+            text-shadow: 0 0 8px #ff9900;
+        }
+
+        /* Sections */
+        section {
+            padding: 25px;
+            margin: 25px auto;
+            width: 90%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            color: #ff7e00;
+            font-size: 30px;
+            border-bottom: 3px solid #ff7e00;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Product Media */
+        .product-media {
+            display: block;
+            margin: 15px auto;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .product-media:hover {
+            transform: scale(1.05);
+        }
+
+        /* Team Section */
+        .team-member {
+            margin: 12px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+        }
+        .desc {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Contact Form */
+        form {
+            margin-top: 15px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            background: linear-gradient(90deg, #ff9900, #ff6600);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #ff6600, #ff9900);
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(255,102,0,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+        footer a {
+            color: #ff9900;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 { font-size: 28px; }
+            nav a { display: block; margin: 10px 0; }
+            .product-media { width: 100%; }
+            section { width: 95%; padding: 15px; }
+        }
     </style>
 </head>
 <body>
+
     <header>
+        <!-- Background video for animation -->
+        <video autoplay muted loop playsinline poster="header_fallback.jpg">
+            <source src="clean_bubbles_animation.mp4" type="video/mp4">
+            <source src="clean_bubbles_animation.webm" type="video/webm">
+            Your browser does not support the video tag.
+        </video>
+
+        <img src="logo.png" alt="Bright Highlight Detergents Logo">
         <h1>Bright Highlight Detergents</h1>
         <p><strong>Location:</strong> Nairobi Pipe Line | <strong>Contact:</strong> 0718726260</p>
-    </header><nav>
-    <a href="#profile">Company Profile</a>
-    <a href="#services">Products</a>
-    <a href="#team">Team</a>
-    <a href="#contact">Contact</a>
-</nav>
+    </header>
 
-<section id="profile">
-    <h2>Company Profile</h2>
-    <p>Bright Highlight Detergents prides itself in supplying affordable and effective cleaning products. We ensure customer satisfaction through quality innovation and dedication to hygiene excellence.</p>
-</section>
+    <nav>
+        <a href="#profile">Company Profile</a>
+        <a href="#services">Products</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-<section id="services">
-    <h2>Products & Services Offered</h2>
-    <ul>
-        <li>Liquid Detergents</li>
-        <li>Powder Detergents</li>
-        <li>Disinfectants</li>
-        <li>Fabric Softener</li>
-        <li>Bleach & Stain Removers</li>
-    </ul>
-    <video class="product-media" width="640" height="360" controls>
-        <source src="bright_highlight_cartoon.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-</section>
+    <section id="profile">
+        <h2>Company Profile</h2>
+        <p>Bright Highlight Detergents prides itself in supplying affordable and effective cleaning products. We ensure customer satisfaction through quality, innovation, and dedication to hygiene excellence. Our mission is to promote a cleaner, healthier environment through sustainable and affordable cleaning solutions.</p>
+    </section>
 
-<section id="team">
-    <h2>Personnel Profile</h2>
-    <div class="team-member"><strong>Nicholas Okwach</strong> – CEO</div>
-    <p class="desc">Innovative leader with a strong vision for transforming the hygiene industry through sustainable product solutions.</p>
+    <section id="services">
+        <h2>Products & Services Offered</h2>
+        <ul>
+            <li>Liquid Detergents</li>
+            <li>Powder Detergents</li>
+            <li>Disinfectants</li>
+            <li>Fabric Softener</li>
+            <li>Bleach & Stain Removers</li>
+        </ul>
 
-    <div class="team-member"><strong>Wekesa Fenic</strong> – Sales & Marketing Manager</div>
-    <p class="desc">Passionate about connecting top-quality detergents with happy customers across Nairobi and beyond.</p>
+        <img src="detergent_display.jpg" alt="Detergent Products" class="product-media">
 
-    <div class="team-member"><strong>Faith Olivia Achieng</strong> – Finance & Administration Officer</div>
-    <p class="desc">Ensures smooth business operations through excellent accounting and resource management.</p>
+        <video class="product-media" width="640" height="360" controls>
+            <source src="bright_highlight_cartoon.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
 
-    <div class="team-member"><strong>Mosses Otieno</strong> – Production & Quality Control Supervisor</div>
-    <p class="desc">Guarantees that every product meets high safety and cleaning standards.</p>
+    <section id="team">
+        <h2>Personnel Profile</h2>
 
-    <div class="team-member"><strong>Ojojo Mercy Akinyi</strong> – Customer Relations Officer</div>
-    <p class="desc">Dedicated to customer happiness and helpful product guidance with a smile.</p>
-</section>
+        <div class="team-member"><strong>Nicholas Okwach</strong> – CEO</div>
+        <p class="desc">Innovative leader with a strong vision for transforming the hygiene industry through sustainable product solutions.</p>
 
-<section id="contact">
-    <h2>Get In Touch</h2>
-    <p>Reach out anytime for inquiries or orders:</p>
-    <p><strong>Phone:</strong> 0718726260</p>
-    <p><strong>Email:</strong> info@brighthighlightdetergents.com</p>
-</section>
+        <div class="team-member"><strong>Wekesa Fenic</strong> – Sales & Marketing Manager</div>
+        <p class="desc">Passionate about connecting top-quality detergents with happy customers across Nairobi and beyond.</p>
 
-<footer>
-    <p>&copy; 2025 Bright Highlight Detergents. All Rights Reserved.</p>
-</footer>
+        <div class="team-member"><strong>Faith Olivia Achieng</strong> – Finance & Administration Officer</div>
+        <p class="desc">Ensures smooth business operations through excellent accounting and resource management.</p>
+
+        <div class="team-member"><strong>Mosses Otieno</strong> – Production & Quality Control Supervisor</div>
+        <p class="desc">Guarantees that every product meets high safety and cleaning standards.</p>
+
+        <div class="team-member"><strong>Ojojo Mercy Akinyi</strong> – Customer Relations Officer</div>
+        <p class="desc">Dedicated to customer happiness and helpful product guidance with a smile.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <p>Reach out anytime for inquiries or orders:</p>
+        <p><strong>Phone:</strong> 0718726260</p>
+        <p><strong>Email:</strong> info@brighthighlightdetergents.com</p>
+
+        <form action="mailto:info@brighthighlightdetergents.com" method="post" enctype="text/plain">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Bright Highlight Detergents. All Rights Reserved.</p>
+        <p>
+            <a href="https://facebook.com/brighthighlightdetergents" target="_blank">Facebook</a> |
+            <a href="https://instagram.com/brighthighlightdetergents" target="_blank">Instagram</a> |
+            <a href="https://twitter.com/brighthighlight" target="_blank">Twitter</a>
+        </p>
+    </footer>
 
 </body>
 </html>
